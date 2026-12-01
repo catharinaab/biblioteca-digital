@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:3000
 @token = COLE_O_TOKEN_ATUAL_AQUI
-@tokenAdmin = COLE_O_TOKEN_DO_ADMIN__AQUI
+@tokenAdmin = COLE_O_TOKEN_DO_ADMIN_AQUI
 
 ### ==========================================
 ### CADASTRO DE USUÁRIOS
@@ -38,8 +38,8 @@ POST {{baseUrl}}/usuarios/login
 Content-Type: application/json
 
 {
-    "email": "teste@biblioteca.com",
-    "senha": "senha123"
+    "email": "teste2@biblioteca.com",
+    "senha": "senha1234"
 }
 
 ### Login com senha incorreta (esperado: 401)

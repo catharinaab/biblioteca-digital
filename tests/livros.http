@@ -1,8 +1,8 @@
 @baseUrl = http://localhost:3000
 
-@tokenUsuario1 = COLE_TOKEN_DO_USUARIO_1_AQUI
-@tokenUsuario2 = COLE_TOKEN_DO_USUARIO_2_AQUI
-@tokenAdmin = COLE_O_TOKEN_DO_ADMIN__AQUI
+@tokenUsuario1 = COLE_O_TOKEN_ATUAL_AQUI
+@tokenUsuario2 = COLE_O_TOKEN_ATUAL_AQUI
+@tokenAdmin = COLE_O_TOKEN_DO_ADMIN_AQUI
 
 
 ### ==========================================

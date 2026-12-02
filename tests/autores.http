@@ -1,5 +1,5 @@
-@baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNDM2OSwiZXhwIjoxNzk2MjM3OTY5fQ.VQvFQN5C6GSAOZAktYSLQe70bUL6CnwPlnoGvOVOu5I
+@baseUrl = https://biblioteca-digital-7yni.onrender.com
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjI0MDI4MSwiZXhwIjoxNzk2MjQzODgxfQ.1qogC2fM_c_DIWqe3mVt2YZ53rrMOZDRWdp5WE6NJcI
 @tokenAdmin = COLE_O_TOKEN_DO_ADMIN__AQUI
 
 ### ==========================================
@@ -43,9 +43,9 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "nome": "Jorge Amado",
-    "nacionalidade": "Brasileira",
-    "ano_nascimento": 1912
+    "nome": "Antoine de Saint-Exupéry",
+    "nacionalidade": "Francesa",
+    "ano_nascimento": 1900
 }
 
 
@@ -137,14 +137,4 @@ Content-Type: application/json
     "nome": "Autor sem autenticação",
     "nacionalidade": "Brasileira",
     "ano_nascimento": 2000
-}
-
-
-
-POST https://biblioteca-digital-7yni.onrender.com/usuarios/login
-Content-Type: application/json
-
-{
-    "email": "teste@biblioteca.com",
-    "senha": "senha123"
 }

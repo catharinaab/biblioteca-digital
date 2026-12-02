@@ -1,5 +1,5 @@
-@baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNDM2OSwiZXhwIjoxNzk2MjM3OTY5fQ.VQvFQN5C6GSAOZAktYSLQe70bUL6CnwPlnoGvOVOu5I
+@baseUrl = https://biblioteca-digital-7yni.onrender.com
+@token = 
 @tokenAdmin = COLE_O_TOKEN_DO_ADMIN_AQUI
 
 ### ==========================================
@@ -92,3 +92,33 @@ Authorization: Bearer {{token}}
 ### Acessar rota administrativa (esperado: 403)
 GET {{baseUrl}}/usuarios/admin
 Authorization: Bearer {{token}}
+
+
+### Login - API publicada no Render
+POST https://biblioteca-digital-7yni.onrender.com/usuarios/login
+Content-Type: application/json
+
+{
+    "email": "teste@biblioteca.com",
+    "senha": "senha123"
+}
+
+### Listar livros - API publicada
+GET https://biblioteca-digital-7yni.onrender.com/livros
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNjk1MCwiZXhwIjoxNzk2MjQwNTUwfQ.o6QQ0vR7CzXvPY7-0zNHsMB15T8S_iyEzkV2mxRfOfw
+
+### Cadastrar livro - API publicada
+POST https://biblioteca-digital-7yni.onrender.com/livros
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzODE5NiwiZXhwIjoxNzk2MjQxNzk2fQ.2Q2ZcfyYimGCS1OsXW_NRckRRorwm04WTfOIKi4kYAo
+Content-Type: application/json
+
+{
+    "titulo": "Livro de Teste C3",
+    "ano_publicacao": 2026,
+    "genero": "Teste",
+    "autor_id": 1
+}
+
+### Excluir livro - API publicada
+DELETE https://biblioteca-digital-7yni.onrender.com/livros/10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNjk1MCwiZXhwIjoxNzk2MjQwNTUwfQ.o6QQ0vR7CzXvPY7-0zNHsMB15T8S_iyEzkV2mxRfOfw

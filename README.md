@@ -1,41 +1,96 @@
-# 📚 Biblioteca Digital API
+# 📚 Biblioteca Digital
 
-API REST desenvolvida como parte da disciplina de **Desenvolvimento de Aplicações Web II**, com o objetivo de gerenciar usuários, autores e livros.
+Aplicação web desenvolvida como parte da disciplina de **Desenvolvimento de Aplicações Web II**, com o objetivo de gerenciar usuários, autores e livros por meio de uma API REST e de uma interface web.
 
-O projeto utiliza Node.js, Express e SQLite, com organização em camadas, operações CRUD, relacionamento entre entidades, autenticação, autorização e mecanismos de segurança.
+O projeto foi desenvolvido em etapas, contemplando operações CRUD, relacionamento entre entidades, autenticação, autorização, mecanismos de segurança, integração com banco de dados PostgreSQL e desenvolvimento de uma interface utilizando React.
 
-A API permite que usuários realizem cadastro e login, gerenciem seus próprios autores e livros e acessem recursos de acordo com seu perfil de permissão.
+A aplicação permite que usuários realizem cadastro e login, visualizem seus livros, cadastrem novos registros e excluam seus próprios livros. O acesso aos recursos é controlado por autenticação JWT e permissões de usuário.
+
+## 🌐 Aplicação publicada
+
+- **Frontend:** https://biblioteca-digital-frontend-ivory.vercel.app
+- **API:** https://biblioteca-digital-7yni.onrender.com
 
 ## 🚀 Tecnologias utilizadas
 
+### Backend
 - **Node.js** — Ambiente de execução JavaScript.
 - **Express** — Framework para criação da API REST.
-- **SQLite** — Banco de dados relacional.
-- **sqlite3** — Driver de conexão com SQLite.
-- **sqlite** — Interface de acesso assíncrono ao banco.
+- **PostgreSQL** — Banco de dados relacional.
+- **pg** — Driver de conexão com PostgreSQL.
 - **bcrypt** — Proteção de senhas por meio de hash.
 - **jsonwebtoken (JWT)** — Autenticação baseada em tokens.
 - **Helmet** — Proteção de cabeçalhos HTTP.
 - **CORS** — Controle de acesso entre origens.
 - **express-rate-limit** — Limitação de requisições.
 - **dotenv** — Gerenciamento de variáveis de ambiente.
+
+### Frontend
+- **React** — Biblioteca para construção da interface.
+- **Vite** — Ferramenta de desenvolvimento e build.
+- **JavaScript, HTML e CSS** — Desenvolvimento da interface e estilização.
+
+### Testes e ferramentas
 - **Jest** — Framework para testes automatizados.
 - **Supertest** — Testes das requisições HTTP.
-- **Nodemon** — Reinicialização automática do servidor durante o desenvolvimento.
+- **GitHub Actions** — Integração contínua e execução automática dos testes.
 - **REST Client** — Extensão do VS Code utilizada para testar requisições HTTP.
+- **Git e GitHub** — Controle de versão e hospedagem do código.
+
+## ✨ Funcionalidades
+
+### Backend
+- Cadastro e autenticação de usuários.
+- Senhas protegidas com bcrypt.
+- Autenticação por JWT com validade de uma hora.
+- Controle de acesso por perfil (administrador e usuário comum).
+- CRUD de autores e livros.
+- Relacionamento entre autores e livros.
+- Controle de propriedade dos registros.
+- Filtro de livros por gênero.
+- Tratamento centralizado de erros.
+- Proteções contra SQL Injection, acesso indevido e excesso de tentativas de login.
+
+### Frontend
+- Tela de login.
+- Autenticação integrada à API.
+- Armazenamento do token JWT no navegador.
+- Consulta e listagem de livros.
+- Cadastro de livros.
+- Exclusão de livros.
+- Seleção de autores no cadastro de livros.
+- Persistência da sessão durante a navegação e atualização da página.
+- Exibição de mensagens de erro e retorno das operações.
 
 ## 📁 Estrutura do projeto
 
 ```text
 biblioteca-digital/
+├── .github/
+│   └── workflows/
+│       └── testes.yml
 ├── database/
 │   ├── schema.sql
-│   └── seed.sql
+│   ├── seed.sql
+│   ├── schema.postgres.sql
+│   └── seed.postgres.sql
+├── frontend/
+│   ├── src/
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── authService.js
+│   │   │   ├── autorService.js
+│   │   │   └── livroService.js
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.js
 ├── src/
 │   ├── config/
 │   │   ├── database.js
 │   │   ├── initDatabase.js
-│   │   ├── migrateOwnership.js
 │   │   └── criarAdmin.js
 │   ├── controllers/
 │   │   ├── autorController.js
@@ -65,11 +120,14 @@ biblioteca-digital/
 ├── .gitignore
 ├── jest.config.js
 ├── package.json
+├── package-lock.json
 ├── usuarios.http
 ├── autores.http
 ├── livros.http
 └── README.md
 ```
+
+*Estrutura simplificada dos principais arquivos do projeto.*
 
 ## ⚙️ Pré-requisitos
 
@@ -77,6 +135,7 @@ Antes de começar, é necessário ter instalado:
 
 - [Node.js](https://nodejs.org/)
 - npm (instalado junto com o Node.js).
+- [PostgreSQL](https://www.postgresql.org/) ou acesso a uma instância PostgreSQL.
 - [Visual Studio Code](https://code.visualstudio.com/) (recomendado).
 
 ## 📥 Instalação
@@ -93,13 +152,22 @@ Entre na pasta do projeto:
 cd biblioteca-digital
 ```
 
-Instale as dependências:
+Instale as dependências do backend:
 
 ```bash
 npm install
 ```
 
+Instale as dependências do frontend:
+
+```bash
+cd frontend
+npm install
+```
+
 ## 🔧 Configuração do ambiente
+
+### Backend
 
 Crie um arquivo `.env` na raiz do projeto, utilizando o `.env.example` como referência.
 
@@ -107,60 +175,75 @@ Configure as seguintes variáveis:
 
 ```env
 PORT=3000
-JWT_SECRET=sua_chave_secreta_aqui
+DATABASE_URL=sua_url_de_conexao_postgresql
+TEST_DATABASE_URL=sua_url_do_banco_de_testes
+JWT_SECRET=sua_chave_secreta
 CORS_ORIGIN=http://localhost:5173
 ```
 
 - `PORT`: porta utilizada pelo servidor.
+- `DATABASE_URL`: endereço de conexão com o banco de dados da aplicação.
+- `TEST_DATABASE_URL`: endereço de conexão com o banco exclusivo para testes.
 - `JWT_SECRET`: chave secreta utilizada para assinar e verificar os tokens JWT.
 - `CORS_ORIGIN`: origem autorizada a acessar a API.
 
-**Importante:** utilize uma chave secreta forte para o JWT. O arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub.
+**Importante:** o banco de testes deve ser diferente do banco utilizado pela aplicação. Nunca utilize o banco de produção para executar os testes automatizados.
+
+### Frontend
+
+Crie um arquivo `.env` dentro da pasta `frontend`, utilizando o `.env.example` correspondente como referência.
+
+Configure:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Essa variável define o endereço da API que será utilizada pelo frontend.
+
+**Importante:** os arquivos `.env` não devem ser enviados ao GitHub.
 
 ## 🗄️ Banco de dados
 
-O projeto utiliza SQLite como banco de dados relacional.
+A aplicação utiliza PostgreSQL como banco de dados relacional.
 
-Para inicializar o banco de dados, execute:
+O projeto possui os seguintes arquivos relacionados ao banco:
+
+- `database/schema.postgres.sql`: criação das tabelas e definição dos relacionamentos.
+- `database/seed.postgres.sql`: inserção dos dados iniciais de exemplo.
+- `src/config/database.js`: configuração da conexão com PostgreSQL.
+- `src/config/initDatabase.js`: inicialização da estrutura e dos dados de exemplo.
+
+Para inicializar o banco, configure a variável `DATABASE_URL` e execute, na raiz do projeto:
 
 ```bash
 npm run db:init
 ```
 
-O banco utiliza os seguintes arquivos:
+O banco utiliza três entidades principais:
 
-- `database/schema.sql`: criação das tabelas e definição dos relacionamentos.
-- `database/seed.sql`: inserção dos dados iniciais de exemplo.
-- `src/config/database.js`: configuração da conexão com o banco.
-- `src/config/initDatabase.js`: inicialização das tabelas e dos dados de exemplo.
-- `src/config/migrateOwnership.js`: migração responsável por adicionar a coluna `usuario_id` às tabelas `autores` e `livros`, permitindo identificar o proprietário de cada registro.
-
-A migração `migrateOwnership.js` é destinada a bancos existentes que ainda não possuem as colunas de propriedade. Para executar manualmente em um banco antigo, utilize:
-
-```bash
-node src/config/migrateOwnership.js
-```
-
-O banco de dados é armazenado localmente na pasta `database`.
+- `usuarios`
+- `autores`
+- `livros`
 
 ## 👤 Cadastro e criação do administrador
 
 A API possui dois perfis de acesso:
 
 - **Administrador (`admin`):** possui permissões administrativas, podendo consultar e gerenciar registros independentemente do usuário proprietário.
-- **Usuário comum (`usuario`):** pode visualizar, cadastrar, atualizar e excluir somente seus próprios autores e livros.
+- **Usuário comum (`usuario`):** pode visualizar, cadastrar, atualizar e excluir somente seus próprios autores e livros, respeitando as regras de acesso.
 
-O cadastro público cria automaticamente usuários com o perfil `usuario`. Não é permitido escolher o perfil administrativo por meio da rota pública de cadastro.
+O cadastro público cria automaticamente usuários com o perfil `usuario`. Não é permitido escolher o perfil administrativo pela rota pública de cadastro.
 
 ### Criando uma conta administrativa
 
-A criação do administrador é realizada por um script separado, localizado em:
+A criação do administrador é realizada por um script separado:
 
 ```text
 src/config/criarAdmin.js
 ```
 
-Para executar o script, configure temporariamente as seguintes variáveis no arquivo `.env`:
+Configure temporariamente as seguintes variáveis no `.env`:
 
 ```env
 ADMIN_NOME=Administrador
@@ -174,20 +257,19 @@ Em seguida, execute:
 npm run admin:create
 ```
 
-O script:
+O script verifica os dados, confere se o e-mail já está cadastrado, gera o hash da senha com bcrypt e cria a conta administrativa.
 
-1. Verifica se os dados necessários foram configurados.
-2. Confere se o e-mail já está cadastrado.
-3. Gera o hash da senha utilizando bcrypt.
-4. Cria a conta com o perfil `admin`.
+Após a criação, as variáveis administrativas podem ser removidas do `.env`. A conta permanece cadastrada no banco de dados.
 
-Após a criação, as variáveis `ADMIN_NOME`, `ADMIN_EMAIL` e `ADMIN_SENHA` podem ser removidas do `.env`. A conta administrativa permanece cadastrada no banco de dados.
-
-**Importante:** não compartilhe as credenciais administrativas e não envie o arquivo `.env` ao GitHub.
+**Importante:** não compartilhe credenciais administrativas nem envie o arquivo `.env` ao GitHub.
 
 ## ▶️ Executando a aplicação
 
-Para iniciar o servidor em modo de desenvolvimento:
+O backend e o frontend devem ser executados separadamente.
+
+### Backend
+
+Na raiz do projeto:
 
 ```bash
 npm run dev
@@ -203,6 +285,26 @@ Por padrão, a API estará disponível em:
 
 ```text
 http://localhost:3000
+```
+
+### Frontend
+
+Em outro terminal, entre na pasta `frontend`:
+
+```bash
+cd frontend
+```
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+Por padrão, o frontend estará disponível em:
+
+```text
+http://localhost:5173
 ```
 
 ## 🔐 Autenticação e autorização
@@ -227,8 +329,8 @@ Authorization: Bearer SEU_TOKEN_JWT
 
 As rotas protegidas utilizam middlewares de autenticação e autorização.
 
-- O middleware `autenticar.js` verifica a validade do token.
-- O middleware `autorizar.js` verifica se o perfil possui permissão para acessar determinado recurso.
+- `autenticar.js`: verifica a validade do token.
+- `autorizar.js`: verifica se o perfil possui permissão para acessar determinado recurso.
 
 A API utiliza os seguintes códigos de resposta:
 
@@ -243,7 +345,7 @@ A API utiliza os seguintes códigos de resposta:
 |---|---|---|
 | Consultar perfil autenticado | Sim | Sim |
 | Acessar rota administrativa | Sim | Não |
-| Listar autores e livros | Todos | Próprios |
+| Listar autores e livros | Todos | Próprios e registros globais permitidos |
 | Consultar registros de outros usuários | Sim | Não |
 | Editar registros de outros usuários | Sim | Não |
 | Excluir registros de outros usuários | Sim | Não |
@@ -258,7 +360,7 @@ Foram implementados mecanismos para proteger a API:
 - **Controle de propriedade:** impede que usuários comuns acessem ou alterem registros de outras pessoas.
 - **Consultas parametrizadas:** utilização de parâmetros nas operações com o banco de dados para reduzir riscos de SQL Injection.
 - **Helmet:** configuração de cabeçalhos HTTP de segurança.
-- **CORS restrito:** permite requisições somente da origem configurada.
+- **CORS restrito:** permite requisições somente das origens configuradas.
 - **Rate limiting:** limita as tentativas de login a cinco requisições por janela de quinze minutos.
 
 ## 📌 Endpoints disponíveis
@@ -402,7 +504,7 @@ A API realiza validações dos dados recebidos e utiliza códigos de status HTTP
 
 Os erros são tratados por um middleware centralizado, que padroniza as respostas em JSON.
 
-## 🧪 Testes
+## 🧪 Testes automatizados
 
 O projeto possui testes automatizados desenvolvidos com **Jest e Supertest**.
 
@@ -410,10 +512,10 @@ Os testes estão organizados na pasta `tests`:
 
 - `autenticacao.test.js`: verifica login, senha incorreta, acesso sem token e restrição da rota administrativa.
 - `propriedade.test.js`: verifica o isolamento dos registros e impede que um usuário acesse, edite ou exclua dados de outro usuário.
-- `setupDatabase.js`: prepara o banco de dados utilizado nos testes.
-- `setupEnv.js`: configura o ambiente de testes.
+- `setupDatabase.js`: prepara o banco PostgreSQL utilizado nos testes.
+- `setupEnv.js`: configura e protege o ambiente de testes.
 
-Para executar os testes automatizados, utilize:
+Para executar os testes:
 
 ```bash
 npm test
@@ -421,7 +523,23 @@ npm test
 
 Os testes utilizam um banco de dados separado, evitando alterações nos dados utilizados pela aplicação.
 
-### Testes manuais
+### Integração contínua — GitHub Actions
+
+O projeto utiliza GitHub Actions para executar automaticamente os testes em eventos de `push` e `pull_request` nas branches principais do projeto.
+
+O workflow:
+
+1. Prepara o ambiente de execução.
+2. Configura o Node.js.
+3. Instala as dependências.
+4. Inicializa um serviço PostgreSQL temporário.
+5. Executa os testes automatizados.
+
+O banco temporário é utilizado exclusivamente durante a execução do pipeline, sem necessidade de conexão com o banco de produção.
+
+**Última validação:** 11 testes aprovados em 2 suítes.
+
+## 🧪 Testes manuais
 
 As requisições HTTP também podem ser testadas utilizando a extensão **REST Client** no Visual Studio Code.
 
@@ -442,8 +560,26 @@ Eles permitem verificar:
 - Controle de propriedade entre usuários.
 - Permissões de administrador e usuário comum.
 
+## 🚀 Deploy
+
+A aplicação está hospedada utilizando os seguintes serviços:
+
+- **Vercel:** hospedagem do frontend React.
+- **Render:** hospedagem da API Node.js.
+- **Neon:** banco de dados PostgreSQL em nuvem.
+
+As configurações de ambiente são realizadas diretamente nas plataformas de hospedagem, mantendo as credenciais fora do código-fonte.
+
+## 🤖 Uso de inteligência artificial
+
+O ChatGPT foi utilizado como ferramenta de apoio durante o desenvolvimento, auxiliando na compreensão de conceitos, análise de erros, revisão de código, configuração do ambiente e documentação.
+
+As implementações foram revisadas, adaptadas e testadas durante o desenvolvimento do projeto.
+
 ## 👩‍💻 Desenvolvido por
 
 **Catharina Alves Bonella**
 
 Projeto acadêmico — Desenvolvimento de Aplicações Web II | 2026/2.
+
+Repositório: https://github.com/catharinaab/biblioteca-digital

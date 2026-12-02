@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = COLE_O_TOKEN_ATUAL_AQUI
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNDM2OSwiZXhwIjoxNzk2MjM3OTY5fQ.VQvFQN5C6GSAOZAktYSLQe70bUL6CnwPlnoGvOVOu5I
 @tokenAdmin = COLE_O_TOKEN_DO_ADMIN_AQUI
 
 ### ==========================================
@@ -12,9 +12,9 @@ POST {{baseUrl}}/usuarios/cadastro
 Content-Type: application/json
 
 {
-    "nome": "Usuário Teste",
-    "email": "teste2@biblioteca.com",
-    "senha": "senha1234"
+    "nome": "Usuário 1",
+    "email": "teste@biblioteca.com",
+    "senha": "senha123"
 }
 
 
@@ -38,8 +38,8 @@ POST {{baseUrl}}/usuarios/login
 Content-Type: application/json
 
 {
-    "email": "teste2@biblioteca.com",
-    "senha": "senha1234"
+    "email": "teste@biblioteca.com",
+    "senha": "senha123"
 }
 
 ### Login com senha incorreta (esperado: 401)

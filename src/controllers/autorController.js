@@ -12,7 +12,7 @@ function obterUsuarioId(req) {
 function verificarPropriedade(req, res, autor) {
     if (
         req.usuario.perfil !== "admin" &&
-        autor.usuario_id !== req.usuario.id
+        Number(autor.usuario_id) !== Number(req.usuario.id)
     ) {
         res.status(403).json({
             erro: "Você não tem permissão para acessar este autor."

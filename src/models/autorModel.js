@@ -5,31 +5,38 @@ import db from "../config/database.js";
 // Usuário comum: somente seus autores.
 export async function listarAutores(usuarioId = null) {
     if (usuarioId === null) {
-        return db.all(
+        const resultado = await db.query(
             "SELECT * FROM autores ORDER BY id"
         );
+
+        return resultado.rows;
     }
 
-    return db.all(
-        "SELECT * FROM autores WHERE usuario_id = ? ORDER BY id",
+    const resultado = await db.query(
+        "SELECT * FROM autores WHERE usuario_id = $1 ORDER BY id",
         [usuarioId]
     );
+
+    return resultado.rows;
 }
 
 // Buscar um autor pelo ID
 export async function buscarAutorPorId(id) {
-    return db.get(
-        "SELECT * FROM autores WHERE id = ?",
+    const resultado = await db.query(
+        "SELECT * FROM autores WHERE id = $1",
         [id]
     );
+
+    return resultado.rows[0];
 }
 
 // Cadastrar autor vinculado ao usuário
 export async function criarAutor(autor) {
-    const resultado = await db.run(
+    const resultado = await db.query(
         `INSERT INTO autores
         (nome, nacionalidade, ano_nascimento, usuario_id)
-        VALUES (?, ?, ?, ?)`,
+        VALUES ($1, $2, $3, $4)
+        RETURNING *`,
         [
             autor.nome,
             autor.nacionalidade,
@@ -38,16 +45,16 @@ export async function criarAutor(autor) {
         ]
     );
 
-    return buscarAutorPorId(resultado.lastID);
+    return resultado.rows[0];
 }
 
 // Atualizar autor
 export async function atualizarAutor(id, autor, usuarioId = null) {
     if (usuarioId === null) {
-        return db.run(
+        return db.query(
             `UPDATE autores
-             SET nome = ?, nacionalidade = ?, ano_nascimento = ?
-             WHERE id = ?`,
+             SET nome = $1, nacionalidade = $2, ano_nascimento = $3
+             WHERE id = $4`,
             [
                 autor.nome,
                 autor.nacionalidade,
@@ -57,10 +64,10 @@ export async function atualizarAutor(id, autor, usuarioId = null) {
         );
     }
 
-    return db.run(
+    return db.query(
         `UPDATE autores
-         SET nome = ?, nacionalidade = ?, ano_nascimento = ?
-         WHERE id = ? AND usuario_id = ?`,
+         SET nome = $1, nacionalidade = $2, ano_nascimento = $3
+         WHERE id = $4 AND usuario_id = $5`,
         [
             autor.nome,
             autor.nacionalidade,
@@ -73,25 +80,25 @@ export async function atualizarAutor(id, autor, usuarioId = null) {
 
 // Verificar se o autor possui livros
 export async function possuiLivros(id) {
-    const resultado = await db.get(
-        "SELECT COUNT(*) AS total FROM livros WHERE autor_id = ?",
+    const resultado = await db.query(
+        "SELECT COUNT(*)::int AS total FROM livros WHERE autor_id = $1",
         [id]
     );
 
-    return resultado.total > 0;
+    return resultado.rows[0].total > 0;
 }
 
 // Excluir autor
 export async function excluirAutor(id, usuarioId = null) {
     if (usuarioId === null) {
-        return db.run(
-            "DELETE FROM autores WHERE id = ?",
+        return db.query(
+            "DELETE FROM autores WHERE id = $1",
             [id]
         );
     }
 
-    return db.run(
-        "DELETE FROM autores WHERE id = ? AND usuario_id = ?",
+    return db.query(
+        "DELETE FROM autores WHERE id = $1 AND usuario_id = $2",
         [id, usuarioId]
     );
 }

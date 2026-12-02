@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:3000
 
-@tokenUsuario1 = COLE_O_TOKEN_ATUAL_AQUI
-@tokenUsuario2 = COLE_O_TOKEN_ATUAL_AQUI
+@tokenUsuario1 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNDM2OSwiZXhwIjoxNzk2MjM3OTY5fQ.VQvFQN5C6GSAOZAktYSLQe70bUL6CnwPlnoGvOVOu5I
+@tokenUsuario2 = COLE_O_TOKEN_DO_USUÁRIO2_AQUI
 @tokenAdmin = COLE_O_TOKEN_DO_ADMIN_AQUI
 
 
@@ -36,7 +36,7 @@ Content-Type: application/json
     "titulo": "Capitaes da Areia",
     "ano_publicacao": 1937,
     "genero": "Romance",
-    "autor_id": 14
+    "autor_id": 5
 }
 
 ### Atualizar livro

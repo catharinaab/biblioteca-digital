@@ -21,10 +21,12 @@ try {
     }
 
     // Verificar se o e-mail já está cadastrado
-    const existente = await db.get(
-        "SELECT id, perfil FROM usuarios WHERE email = ?",
+    const resultado = await db.query(
+        "SELECT id, perfil FROM usuarios WHERE LOWER(email) = LOWER($1)",
         [email]
     );
+
+    const existente = resultado.rows[0];
 
     if (existente) {
         if (existente.perfil === "admin") {
@@ -39,9 +41,9 @@ try {
         const senhaHash = await bcrypt.hash(senha, 10);
 
         // Criar administrador
-        await db.run(
+        await db.query(
             `INSERT INTO usuarios (nome, email, senha_hash, perfil)
-             VALUES (?, ?, ?, ?)`,
+             VALUES ($1, $2, $3, $4)`,
             [nome, email, senhaHash, "admin"]
         );
 
@@ -54,5 +56,5 @@ try {
     process.exitCode = 1;
 
 } finally {
-    await db.close();
+    await db.end();
 }

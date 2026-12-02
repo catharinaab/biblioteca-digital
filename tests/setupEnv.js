@@ -1,9 +1,15 @@
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+if (!process.env.TEST_DATABASE_URL) {
+    throw new Error(
+        "A variável TEST_DATABASE_URL não foi configurada no .env."
+    );
+}
 
-const testsDir = dirname(fileURLToPath(import.meta.url));
+if (process.env.TEST_DATABASE_URL === process.env.DATABASE_URL) {
+    throw new Error(
+        "O banco de testes não pode ser o mesmo banco da aplicação."
+    );
+}
 
-process.env.DB_PATH = resolve(
-    testsDir,
-    "../database/biblioteca.test.db"
-);
+// Utilizar o banco exclusivo de testes
+process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+

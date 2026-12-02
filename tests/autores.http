@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@token = COLE_O_TOKEN_ATUAL_AQUI
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NjIzNDM2OSwiZXhwIjoxNzk2MjM3OTY5fQ.VQvFQN5C6GSAOZAktYSLQe70bUL6CnwPlnoGvOVOu5I
 @tokenAdmin = COLE_O_TOKEN_DO_ADMIN__AQUI
 
 ### ==========================================

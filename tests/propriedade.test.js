@@ -35,17 +35,17 @@ async function cadastrarELogar(usuario) {
 }
 
 beforeAll(async () => {
-    await db.run("DELETE FROM livros");
-    await db.run("DELETE FROM autores");
-    await db.run("DELETE FROM usuarios");
+    await db.query("DELETE FROM livros");
+    await db.query("DELETE FROM autores");
+    await db.query("DELETE FROM usuarios");
 
     token1 = await cadastrarELogar(usuario1);
     token2 = await cadastrarELogar(usuario2);
 });
 
 beforeEach(async () => {
-    await db.run("DELETE FROM livros");
-    await db.run("DELETE FROM autores");
+    await db.query("DELETE FROM livros");
+    await db.query("DELETE FROM autores");
 
     const autor = await request(app)
         .post("/autores")

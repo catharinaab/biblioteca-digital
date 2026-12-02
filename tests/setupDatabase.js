@@ -9,13 +9,23 @@ const projectRoot = resolve(testsDir, "..");
 const schemaPath = resolve(
     projectRoot,
     "database",
-    "schema.sql"
+    "schema.postgres.sql"
 );
 
 const schema = await readFile(schemaPath, "utf-8");
 
-await db.exec(schema);
+// Reiniciar as tabelas do banco de testes
+await db.query(`
+    DROP TABLE IF EXISTS livros CASCADE;
+    DROP TABLE IF EXISTS autores CASCADE;
+    DROP TABLE IF EXISTS usuarios CASCADE;
+`);
+
+// Criar novamente a estrutura do banco
+await db.query(schema);
+
+console.log("Banco de testes PostgreSQL preparado!");
 
 afterAll(async () => {
-    await db.close();
+    await db.end();
 });

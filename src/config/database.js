@@ -1,24 +1,19 @@
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
-import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import pg from "pg";
+import dotenv from "dotenv";
 
-const projectRoot = resolve(
-    dirname(fileURLToPath(import.meta.url)),
-    "../.."
-);
+dotenv.config({ quiet: true });
 
-const dbPath = process.env.DB_PATH || resolve(
-    projectRoot,
-    "database",
-    "biblioteca.db"
-);
+const { Pool } = pg;
 
-const db = await open({
-    filename: dbPath,
-    driver: sqlite3.Database
+if (!process.env.DATABASE_URL) {
+    throw new Error("A variável DATABASE_URL não foi configurada no .env.");
+}
+
+const db = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
 });
-
-await db.exec("PRAGMA foreign_keys = ON");
 
 export default db;

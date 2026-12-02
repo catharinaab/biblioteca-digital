@@ -10,53 +10,48 @@ const projectRoot = resolve(
 
 async function inicializarBanco() {
     try {
-        // Lendo os arquivos SQL
+        // Lendo os arquivos SQL do PostgreSQL
         const schema = readFileSync(
-            resolve(projectRoot, "database/schema.sql"),
+            resolve(projectRoot, "database/schema.postgres.sql"),
             "utf-8"
         );
 
         const seed = readFileSync(
-            resolve(projectRoot, "database/seed.sql"),
+            resolve(projectRoot, "database/seed.postgres.sql"),
             "utf-8"
         );
 
-        // Criando as tabelas antes de consultar qualquer uma delas
-        await db.exec(schema);
+        // Criando as tabelas
+        await db.query(schema);
 
         console.log("Estrutura do banco de dados criada/verificada!");
 
-        // Verificando a quantidade de usuários
-        const usuarios = await db.get(
-            "SELECT COUNT(*) AS total FROM usuarios"
-        );
-
-        console.log(`Usuários cadastrados: ${usuarios.total}`);
-
-        // Verificando se já existem autores
-        const resultado = await db.get(
+        // Verificando a quantidade de autores
+        const resultado = await db.query(
             "SELECT COUNT(*) AS total FROM autores"
         );
 
+        const totalAutores = Number(resultado.rows[0].total);
+
         // Inserindo dados somente se o banco estiver vazio
-        if (resultado.total === 0) {
-            await db.exec(seed);
+        if (totalAutores === 0) {
+            await db.query(seed);
             console.log("Dados de exemplo inseridos!");
         } else {
             console.log("O banco já possui dados. Seed ignorado.");
         }
 
         // Conferindo os registros
-        const autores = await db.all(
-            "SELECT * FROM autores"
+        const autores = await db.query(
+            "SELECT * FROM autores ORDER BY id"
         );
 
-        const livros = await db.all(
-            "SELECT * FROM livros"
+        const livros = await db.query(
+            "SELECT * FROM livros ORDER BY id"
         );
 
-        console.log("Autores cadastrados:", autores.length);
-        console.log("Livros cadastrados:", livros.length);
+        console.log("Autores cadastrados:", autores.rows.length);
+        console.log("Livros cadastrados:", livros.rows.length);
 
         console.log("Banco de dados inicializado com sucesso!");
 
@@ -65,7 +60,7 @@ async function inicializarBanco() {
         process.exitCode = 1;
 
     } finally {
-        await db.close();
+        await db.end();
     }
 }
 

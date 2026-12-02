@@ -4,9 +4,9 @@ import db from "../src/config/database.js";
 
 // Limpa os dados antes de cada teste
 beforeEach(async () => {
-    await db.run("DELETE FROM livros");
-    await db.run("DELETE FROM autores");
-    await db.run("DELETE FROM usuarios");
+    await db.query("DELETE FROM livros");
+    await db.query("DELETE FROM autores");
+    await db.query("DELETE FROM usuarios");
 });
 
 // Função auxiliar para cadastrar um usuário

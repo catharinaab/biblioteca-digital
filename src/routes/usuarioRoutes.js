@@ -13,8 +13,6 @@ const router = Router();
 router.post("/cadastro", cadastrar);
 router.post("/login", loginLimiter, login);
 
-export default router;
-
 router.get("/perfil", autenticar, (req, res) => {
     return res.status(200).json({
         mensagem: "Autenticação realizada com sucesso!",
@@ -33,3 +31,5 @@ router.get(
         });
     }
 );
+
+export default router;

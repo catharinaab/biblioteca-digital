@@ -138,3 +138,13 @@ Content-Type: application/json
     "nacionalidade": "Brasileira",
     "ano_nascimento": 2000
 }
+
+
+
+POST https://biblioteca-digital-7yni.onrender.com/usuarios/login
+Content-Type: application/json
+
+{
+    "email": "teste@biblioteca.com",
+    "senha": "senha123"
+}

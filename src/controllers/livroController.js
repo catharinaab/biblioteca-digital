@@ -28,6 +28,7 @@ function verificarPropriedade(req, res, registro, tipo) {
 function verificarPropriedadeAutor(req, res, autor) {
     if (
         req.usuario.perfil !== "admin" &&
+        autor.usuario_id !== null &&
         Number(autor.usuario_id) !== Number(req.usuario.id)
     ) {
         res.status(403).json({

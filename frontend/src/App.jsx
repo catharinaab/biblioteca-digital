@@ -102,6 +102,7 @@ async function handleCadastrarLivro(event) {
 
     try {
       const usuarioLogado = await fazerLogin(email, senha)
+      console.log('RETORNO DO LOGIN:', usuarioLogado)
       setUsuario(usuarioLogado)
       setMostrarLogin(false)
       setEmail('')
@@ -118,8 +119,6 @@ async function handleCadastrarLivro(event) {
     localStorage.removeItem('usuario')
     setUsuario(null)
   }
-
-  console.log('USUÁRIO NA TELA:', usuario)
 
   return (
     <div className="app">
@@ -231,6 +230,9 @@ async function handleCadastrarLivro(event) {
         <span className="eyebrow">ÁREA DO USUÁRIO</span>
         <h2>Minha biblioteca</h2>
         <p>Olá, {usuario.nome}! Aqui estão seus livros.</p>
+        <p>
+  Teste do estado: {JSON.stringify(usuario)}
+</p>
       </div>
 
       <span className="book-count">

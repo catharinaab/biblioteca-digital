@@ -119,6 +119,8 @@ async function handleCadastrarLivro(event) {
     setUsuario(null)
   }
 
+  console.log('USUÁRIO NA TELA:', usuario)
+
   return (
     <div className="app">
       <header className="header">

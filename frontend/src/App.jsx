@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-import { fazerLogin, buscarPerfil } from './services/authService'
+import { fazerLogin } from './services/authService'
 import {
   listarLivros,
   cadastrarLivro,
@@ -101,10 +101,8 @@ async function handleCadastrarLivro(event) {
     setCarregando(true)
 
     try {
-      await fazerLogin(email, senha)
-
-      const resposta = await buscarPerfil()
-      setUsuario(resposta.usuario)
+      const usuarioLogado = await fazerLogin(email, senha)
+      setUsuario(usuarioLogado)
       setMostrarLogin(false)
       setEmail('')
       setSenha('')
